@@ -11,8 +11,7 @@
     body {
       min-height: 100vh; display: flex; justify-content: center; align-items: center;
       background-color: #050505; color: #f1f1f1; font-family: 'Roboto', sans-serif; 
-      overflow: hidden;
-      perspective: 1200px; /* 3D ke liye zaroori hai */
+      overflow: hidden; perspective: 1200px; /* 3D Ke liye zaroori */
     }
 
     /* --- LIVE NIGHT GLOWING BACKGROUND --- */
@@ -45,25 +44,27 @@
       border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 45px 30px 35px; text-align: center;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
       animation: fadeIn 0.6s ease;
-      transform-style: preserve-3d; /* 3D preserve */
+      /* 🔥 Mobile Animation Fixes 🔥 */
+      transform-style: preserve-3d;
+      will-change: transform;
       transition: transform 0.1s ease-out;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     
     /* AVATAR */
-    .avatar-wrapper { position: relative; width: 110px; height: 110px; margin: 0 auto 25px; transform: translateZ(30px); }
+    .avatar-wrapper { position: relative; width: 110px; height: 110px; margin: 0 auto 25px; }
     .avatar-glow { position: absolute; inset: -4px; background: linear-gradient(135deg, #ff003c, #0088cc); border-radius: 50%; filter: blur(15px); opacity: 0.7; animation: pulse 3s infinite alternate; }
     @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1.05); opacity: 0.9; } }
     .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: relative; z-index: 2; border: 3px solid #fff; background: #000; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
     
     /* Text */
-    .name { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 5px; transform: translateZ(20px); }
-    .tagline { font-size: 13px; color: #aaa; font-weight: 500; margin-bottom: 25px; transform: translateZ(15px); }
+    .name { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .tagline { font-size: 13px; color: #aaa; font-weight: 500; margin-bottom: 25px; }
     
     /* Social Icons */
-    .social-links { display: flex; justify-content: center; gap: 15px; transform: translateZ(25px); }
+    .social-links { display: flex; justify-content: center; gap: 15px; }
     .social-btn { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.05); }
-    .social-btn:active { transform: scale(0.9); }
+    .social-btn:hover, .social-btn:active { transform: translateY(-3px) scale(1.05); }
     .social-btn.yt:hover, .social-btn.yt:active { background: #ff0000; box-shadow: 0 0 15px rgba(255,0,0,0.6); border-color: #ff0000;}
     .social-btn.gh:hover, .social-btn.gh:active { background: #fff; color: #000; box-shadow: 0 0 15px rgba(255,255,255,0.4); border-color: #fff;}
     .social-btn.tg:hover, .social-btn.tg:active { background: #0088cc; box-shadow: 0 0 15px rgba(0,136,204,0.6); border-color: #0088cc;}
@@ -74,9 +75,9 @@
       width: 100%; padding: 16px; background: #fff; color: #000; border: none; border-radius: 14px;
       font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s;
       display: flex; justify-content: center; align-items: center; gap: 10px;
-      box-shadow: 0 10px 25px rgba(255,255,255,0.2); transform: translateZ(20px);
+      box-shadow: 0 10px 25px rgba(255,255,255,0.2);
     }
-    .open-comments-btn:active { transform: scale(0.95) translateZ(20px); box-shadow: 0 5px 10px rgba(255,255,255,0.2);}
+    .open-comments-btn:hover, .open-comments-btn:active { background: #ccc; transform: translateY(-2px); box-shadow: 0 15px 30px rgba(255,255,255,0.3);}
     .open-comments-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
     /* ========================================= */
@@ -101,7 +102,7 @@
     .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid #222; }
     .modal-header h3 { font-size: 16px; font-weight: 500; }
     .close-btn { background: #222; border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; color: #fff; transition: background 0.2s; }
-    .close-btn:active { background: #444; }
+    .close-btn:hover, .close-btn:active { background: #444; }
     .close-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
     .add-comment { display: flex; gap: 15px; padding: 15px 20px; border-bottom: 1px solid #222; flex-shrink: 0; background: #0f0f0f;}
@@ -111,9 +112,9 @@
     .input-area input:focus { border-bottom: 1px solid #3ea6ff; }
     .input-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 5px; }
     .btn-cancel { background: transparent; border: none; color: #aaa; font-size: 13px; padding: 6px 12px; border-radius: 18px; cursor: pointer; }
-    .btn-cancel:active { background: #222; }
+    .btn-cancel:hover, .btn-cancel:active { background: #222; }
     .btn-submit { background: #3ea6ff; border: none; color: #0f0f0f; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 18px; cursor: pointer; }
-    .btn-submit:active { background: #65b8ff; }
+    .btn-submit:hover, .btn-submit:active { background: #65b8ff; }
 
     .comments-list { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 20px; -webkit-overflow-scrolling: touch; }
     .comments-list::-webkit-scrollbar { width: 6px; }
@@ -130,7 +131,7 @@
 
     .c-actions { display: flex; align-items: center; gap: 15px; }
     .action-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: #aaa; font-size: 12px; font-weight: 500; cursor: pointer; transition: color 0.2s; padding: 4px 8px; border-radius: 18px; }
-    .action-btn:active { color: #f1f1f1; background: #222; }
+    .action-btn:hover, .action-btn:active { color: #f1f1f1; background: #222; }
     .action-btn.reply { font-weight: 700; color: #f1f1f1; }
 
     .reply-section { display: none; margin-top: 10px; flex-direction: column; gap: 8px; }
@@ -383,7 +384,7 @@
       particle.style.animationDelay = Math.random() * 5 + 's'; particlesContainer.appendChild(particle);
     }
 
-    // 🌟 3D EFFECT (PC + Mobile Swipe) 🌟
+    // 🌟 3D EFFECT (PC + Mobile) 🌟
     const card = document.getElementById('card');
     
     // PC Mouse Move
@@ -405,7 +406,7 @@
       card.style.transition = 'transform 0.1s ease-out'; 
     });
 
-    // 📱 Mobile Touch Swipe for 3D
+    // 📱 Android Mobile Touch Effect (Swipe to Tilt)
     card.addEventListener('touchmove', (e) => {
       const touch = e.touches[0];
       const rect = card.getBoundingClientRect(); 
@@ -413,7 +414,8 @@
       const y = touch.clientY - rect.top;
       const centerX = rect.width / 2; 
       const centerY = rect.height / 2;
-      card.style.transform = `rotateX(${((y - centerY) / centerY) * -10}deg) rotateY(${((x - centerX) / centerX) * 10}deg)`;
+      // Mobile me tilt thoda kam rakha hai taaki zyada na hile
+      card.style.transform = `rotateX(${((y - centerY) / centerY) * -8}deg) rotateY(${((x - centerX) / centerX) * 8}deg)`;
     }, { passive: true });
 
     card.addEventListener('touchend', () => {
