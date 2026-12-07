@@ -3,29 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech Night Classes | Premium</title>
+  <title>Tech Night Classes | Live Premium</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
   <style>
     /* Base & Reset */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       min-height: 100vh; display: flex; justify-content: center; align-items: center;
-      background-color: #0f0f0f; color: #f1f1f1; font-family: 'Roboto', sans-serif; 
-      overflow: hidden;
-      perspective: 1200px;
+      background-color: #050505; color: #f1f1f1; font-family: 'Roboto', sans-serif; 
+      overflow: hidden; position: relative;
+      /* Mobile Animation Fix */
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
     }
 
-    /* Particles */
-    .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    .particle { position: absolute; background: #fff; border-radius: 50%; opacity: 0.1; animation: flyUp 10s linear infinite; }
-    @keyframes flyUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 0.3; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+    /* --- LIVE NIGHT GLOWING BACKGROUND --- */
+    .bg-glow {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden;
+    }
+    .glow-red, .glow-blue {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.6;
+      animation: pulseGlow 6s infinite alternate;
+    }
+    .glow-red { width: 350px; height: 350px; background: rgba(255, 0, 60, 0.4); top: -10%; left: -10%; }
+    .glow-blue { width: 300px; height: 300px; background: rgba(0, 136, 204, 0.4); bottom: -10%; right: -10%; animation-delay: -3s; }
+    
+    @keyframes pulseGlow {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+      100% { transform: scale(1.3) translate(30px, 30px); opacity: 0.7; }
+    }
 
+    /* Particles (Fast & Live) */
+    .particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .particle { position: absolute; background: #fff; border-radius: 50%; opacity: 0.4; animation: flyUp 6s linear infinite; }
+    @keyframes flyUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 0.8; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+
+    /* Main Layout */
     .main-container { position: relative; z-index: 1; width: 100%; max-width: 400px; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
 
     /* --- Premium Profile Card --- */
     .profile-card {
-      background: #1a1a1a; border: 1px solid #333; border-radius: 20px; padding: 40px 30px; text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); transition: transform 0.1s ease-out; transform-style: preserve-3d;
+      background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 40px 30px; text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8); transition: transform 0.1s ease-out; transform-style: preserve-3d;
       animation: fadeIn 0.6s ease;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -39,21 +59,22 @@
     .tagline { font-size: 13px; color: #aaa; font-weight: 500; margin-bottom: 25px; }
     
     .social-links { display: flex; justify-content: center; gap: 15px; }
-    .social-btn { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; background: #2a2a2a; color: #fff; text-decoration: none; transition: all 0.3s; }
+    .social-btn { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.05); }
     .social-btn:hover { transform: translateY(-3px); }
-    .social-btn.yt:hover { background: #ff0000; box-shadow: 0 0 15px rgba(255,0,0,0.4); }
-    .social-btn.gh:hover { background: #fff; color: #000; }
-    .social-btn.tg:hover { background: #0088cc; box-shadow: 0 0 15px rgba(0,136,204,0.4); }
+    .social-btn.yt:hover { background: #ff0000; box-shadow: 0 0 15px rgba(255,0,0,0.6); border-color: #ff0000;}
+    .social-btn.gh:hover { background: #fff; color: #000; box-shadow: 0 0 15px rgba(255,255,255,0.4); border-color: #fff;}
+    .social-btn.tg:hover { background: #0088cc; box-shadow: 0 0 15px rgba(0,136,204,0.6); border-color: #0088cc;}
     .social-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
-    /* 🔥 FIX: Open Comments Button (Now outside the 3D card) 🔥 */
+    /* Open Comments Button */
     .open-comments-btn {
-      width: 100%; padding: 15px; background: #fff; color: #000; border: none; border-radius: 12px;
+      width: 100%; padding: 16px; background: #fff; color: #000; border: none; border-radius: 14px;
       font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s;
       display: flex; justify-content: center; align-items: center; gap: 10px;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba(255,255,255,0.2);
+      -webkit-transform: translateZ(0);
     }
-    .open-comments-btn:hover { background: #ccc; transform: translateY(-2px); }
+    .open-comments-btn:hover { background: #ccc; transform: translateY(-2px); box-shadow: 0 15px 30px rgba(255,255,255,0.3);}
     .open-comments-btn:active { transform: translateY(1px); }
     .open-comments-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
@@ -62,7 +83,7 @@
     /* ========================================= */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       z-index: 100; display: flex; justify-content: center; align-items: center;
       opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
@@ -70,9 +91,10 @@
 
     .comments-modal {
       background: #0f0f0f; width: 100%; max-width: 400px; height: 85vh; max-height: 700px;
-      border-radius: 20px; display: flex; flex-direction: column;
+      border-radius: 24px; display: flex; flex-direction: column;
       transform: translateY(50px) scale(0.95); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #333; overflow: hidden;
+      -webkit-transform: translateZ(0);
     }
     .modal-overlay.active .comments-modal { transform: translateY(0) scale(1); }
 
@@ -91,7 +113,7 @@
     .close-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
     /* Add Comment Box inside Modal */
-    .add-comment { display: flex; gap: 15px; padding: 15px 20px; border-bottom: 1px solid #222; flex-shrink: 0; }
+    .add-comment { display: flex; gap: 15px; padding: 15px 20px; border-bottom: 1px solid #222; flex-shrink: 0; background: #0f0f0f;}
     .user-avatar { width: 35px; height: 35px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
     .input-area { width: 100%; display: flex; flex-direction: column; gap: 8px; }
     .input-area input { width: 100%; background: transparent; border: none; border-bottom: 1px solid #333; padding: 5px 0; color: #fff; font-size: 13px; outline: none; }
@@ -102,8 +124,8 @@
     .btn-submit { background: #3ea6ff; border: none; color: #0f0f0f; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 18px; cursor: pointer; }
     .btn-submit:hover { background: #65b8ff; }
 
-    /* Comments List (Scrollable area) */
-    .comments-list { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+    /* Comments List */
+    .comments-list { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 20px; -webkit-overflow-scrolling: touch; }
     .comments-list::-webkit-scrollbar { width: 6px; }
     .comments-list::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
 
@@ -117,7 +139,7 @@
     .c-time { font-size: 11px; color: #aaa; }
     .c-text { font-size: 13px; color: #f1f1f1; line-height: 1.4; word-wrap: break-word; white-space: pre-wrap; margin-bottom: 8px; }
 
-    /* Comment Action Buttons */
+    /* Action Buttons */
     .c-actions { display: flex; align-items: center; gap: 15px; }
     .action-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: #aaa; font-size: 12px; font-weight: 500; cursor: pointer; transition: color 0.2s; padding: 4px 8px; border-radius: 18px; }
     .action-btn:hover { color: #f1f1f1; background: #222; }
@@ -136,10 +158,15 @@
 </head>
 <body>
 
+  <!-- Live Night Glowing Background -->
+  <div class="bg-glow">
+    <div class="glow-red"></div>
+    <div class="glow-blue"></div>
+  </div>
   <div class="particles" id="particles"></div>
 
   <div class="main-container">
-    <!-- Profile Card (Only for User Info) -->
+    <!-- Profile Card -->
     <div class="profile-card" id="card">
       <div class="avatar-wrapper">
         <div class="avatar-glow"></div>
@@ -161,7 +188,7 @@
       </div>
     </div>
 
-    <!-- 🔥 Open Comments Button (Outside the 3D Card) 🔥 -->
+    <!-- Open Comments Button -->
     <button class="open-comments-btn" onclick="openModal()">
       <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
       Read Comments (<span id="total-count">0</span>)
@@ -293,7 +320,6 @@
               <button class="action-btn reply" onclick="toggleReply('${docId}')">Reply</button>
             </div>
 
-            <!-- Reply Input Box -->
             <div class="reply-section" id="reply-section-${docId}">
               <input type="text" id="reply-name-${docId}" placeholder="Your Name...">
               <input type="text" id="reply-text-${docId}" placeholder="Reply..." onkeypress="handleReplyKeyPress(event, '${docId}')">
@@ -313,12 +339,10 @@
       document.getElementById('modal-count').innerText = count;
     });
 
-    // Modal Functions
     window.openModal = function() { document.getElementById('commentsModal').classList.add('active'); }
     window.closeModal = function() { document.getElementById('commentsModal').classList.remove('active'); }
     window.closeModalOnOutsideClick = function(event) { if(event.target.id === 'commentsModal') closeModal(); }
 
-    // Comment Logic
     window.addComment = async function() {
       const nameInput = document.getElementById('nameInput');
       const commentInput = document.getElementById('commentInput');
@@ -339,10 +363,8 @@
     window.toggleReply = function(docId) {
       const currentBox = document.getElementById(`reply-section-${docId}`);
       const isOpen = currentBox.style.display === "flex";
-
       const allReplies = document.querySelectorAll('.reply-section');
       allReplies.forEach(box => box.style.display = 'none');
-
       if (!isOpen) { currentBox.style.display = "flex"; }
     }
 
@@ -366,7 +388,17 @@
     window.handleKeyPress = function(event) { if (event.key === "Enter") window.addComment(); }
     window.handleReplyKeyPress = function(event, docId) { if (event.key === "Enter") window.postReply(docId); }
 
-    // 3D Card Effect
+    // Mobile-friendly Particles (Less particles for smoother phone experience)
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = window.innerWidth < 768 ? 20 : 40; 
+    for (let i = 0; i < particleCount; i++) {
+      let particle = document.createElement('div'); particle.classList.add('particle');
+      let size = Math.random() * 4 + 1 + 'px'; particle.style.width = size; particle.style.height = size;
+      particle.style.left = Math.random() * 100 + '%'; particle.style.animationDuration = Math.random() * 4 + 4 + 's';
+      particle.style.animationDelay = Math.random() * 5 + 's'; particlesContainer.appendChild(particle);
+    }
+
+    // 3D Effect only for PC (Mouse)
     const card = document.getElementById('card');
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top;
