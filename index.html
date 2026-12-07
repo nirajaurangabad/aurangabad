@@ -11,7 +11,7 @@
     body {
       min-height: 100vh; display: flex; justify-content: center; align-items: center;
       background-color: #0f0f0f; color: #f1f1f1; font-family: 'Roboto', sans-serif; 
-      overflow: hidden; /* PAGE SCROLL BAND */
+      overflow: hidden;
       perspective: 1200px;
     }
 
@@ -89,7 +89,7 @@
     .close-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
     /* Add Comment Box inside Modal */
-    .add-comment { display: flex; gap: 15px; padding: 15px 20px; border-bottom: 1px solid #222; }
+    .add-comment { display: flex; gap: 15px; padding: 15px 20px; border-bottom: 1px solid #222; flex-shrink: 0; }
     .user-avatar { width: 35px; height: 35px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
     .input-area { width: 100%; display: flex; flex-direction: column; gap: 8px; }
     .input-area input { width: 100%; background: transparent; border: none; border-bottom: 1px solid #333; padding: 5px 0; color: #fff; font-size: 13px; outline: none; }
@@ -119,11 +119,16 @@
     .c-actions { display: flex; align-items: center; gap: 15px; }
     .action-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: #aaa; font-size: 12px; font-weight: 500; cursor: pointer; transition: color 0.2s; padding: 4px 8px; border-radius: 18px; }
     .action-btn:hover { color: #f1f1f1; background: #222; }
-    .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
     .action-btn.reply { font-weight: 700; color: #f1f1f1; }
 
     /* Reply Input & Nested Replies */
     .reply-section { display: none; margin-top: 10px; flex-direction: column; gap: 8px; }
+    
+    /* FIXED REPLY INPUT DESIGN */
+    .reply-section input { width: 100%; background: transparent; border: none; border-bottom: 1px solid #444; padding: 5px 0; color: #fff; font-size: 13px; outline: none; transition: border 0.3s; }
+    .reply-section input:focus { border-bottom: 1px solid #3ea6ff; }
+    .reply-section input::placeholder { color: #888; }
+
     .nested-replies { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding-left: 10px; border-left: 2px solid #222; }
     
     /* Loader */
@@ -164,13 +169,10 @@
     </div>
   </div>
 
-  <!-- ========================================= -->
-  <!-- 💬 COMMENTS MODAL (POPUP) -->
-  <!-- ========================================= -->
+  <!-- COMMENTS MODAL -->
   <div class="modal-overlay" id="commentsModal" onclick="closeModalOnOutsideClick(event)">
     <div class="comments-modal" onclick="event.stopPropagation()">
       
-      <!-- Header -->
       <div class="modal-header">
         <h3>Comments (<span id="modal-count">0</span>)</h3>
         <button class="close-btn" onclick="closeModal()">
@@ -178,7 +180,6 @@
         </button>
       </div>
 
-      <!-- Add Comment -->
       <div class="add-comment">
         <div class="user-avatar">Y</div>
         <div class="input-area">
@@ -191,7 +192,6 @@
         </div>
       </div>
 
-      <!-- List -->
       <div class="comments-list" id="commentsList">
         <div class="loader">Loading comments...</div>
       </div>
@@ -296,8 +296,8 @@
 
             <!-- Reply Input Box -->
             <div class="reply-section" id="reply-section-${docId}">
-              <input type="text" id="reply-name-${docId}" placeholder="Your Name..." style="background: transparent; border:none; border-bottom:1px solid #333; color:#fff; font-size:12px;">
-              <input type="text" id="reply-text-${docId}" placeholder="Reply..." style="background: transparent; border:none; border-bottom:1px solid #333; color:#fff; font-size:12px;" onkeypress="handleReplyKeyPress(event, '${docId}')">
+              <input type="text" id="reply-name-${docId}" placeholder="Your Name...">
+              <input type="text" id="reply-text-${docId}" placeholder="Reply..." onkeypress="handleReplyKeyPress(event, '${docId}')">
               <div style="display:flex; justify-content:flex-end; gap:5px; margin-top:5px;">
                 <button class="btn-cancel" style="padding: 4px 8px; font-size:11px;" onclick="toggleReply('${docId}')">Cancel</button>
                 <button class="btn-submit" style="padding: 4px 8px; font-size:11px;" onclick="postReply('${docId}')">Reply</button>
@@ -315,15 +315,9 @@
     });
 
     // Modal Functions
-    window.openModal = function() {
-      document.getElementById('commentsModal').classList.add('active');
-    }
-    window.closeModal = function() {
-      document.getElementById('commentsModal').classList.remove('active');
-    }
-    window.closeModalOnOutsideClick = function(event) {
-      if(event.target.id === 'commentsModal') closeModal();
-    }
+    window.openModal = function() { document.getElementById('commentsModal').classList.add('active'); }
+    window.closeModal = function() { document.getElementById('commentsModal').classList.remove('active'); }
+    window.closeModalOnOutsideClick = function(event) { if(event.target.id === 'commentsModal') closeModal(); }
 
     // Comment Logic
     window.addComment = async function() {
@@ -343,9 +337,19 @@
 
     window.clearInput = function() { document.getElementById('commentInput').value = ""; }
 
+    // 🔥 FIX: Ek time par sirf ek reply box khulega 🔥
     window.toggleReply = function(docId) {
-      const box = document.getElementById(`reply-section-${docId}`);
-      box.style.display = (box.style.display === "flex") ? "none" : "flex";
+      const currentBox = document.getElementById(`reply-section-${docId}`);
+      const isOpen = currentBox.style.display === "flex";
+
+      // Saare reply boxes ko band karo
+      const allReplies = document.querySelectorAll('.reply-section');
+      allReplies.forEach(box => box.style.display = 'none');
+
+      // Agar pehle se band tha, toh ab kholo
+      if (!isOpen) {
+        currentBox.style.display = "flex";
+      }
     }
 
     window.postReply = async function(docId) {
@@ -361,7 +365,7 @@
           replies: arrayUnion({ name: name, text: text, time: "Just now" })
         });
         textInput.value = "";
-        toggleReply(docId);
+        toggleReply(docId); // Reply post hone ke baad box band kar do
       } catch (e) { console.error(e); }
     }
 
