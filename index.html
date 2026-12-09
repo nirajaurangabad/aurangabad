@@ -3,77 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Tech Night Classes | Premium</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <title>Tech Night Classes | Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
     /* Base & Reset */
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Outfit', sans-serif; }
     body {
       min-height: 100vh; display: flex; justify-content: center; align-items: center;
-      background-color: #030303; color: #fff; overflow: hidden;
-      background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #000 70%);
+      background-color: #020202; color: #fff; overflow: hidden;
+      background-image: radial-gradient(circle at 50% 0%, #151515 0%, #000 80%);
     }
 
     /* --- 3D GLOWING BACKGROUND --- */
     .bg-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; pointer-events: none; }
-    .glow-red, .glow-blue { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.5; animation: pulseGlow 8s infinite alternate; }
-    .glow-red { width: 350px; height: 350px; background: rgba(255, 0, 60, 0.3); top: -5%; left: -10%; }
-    .glow-blue { width: 300px; height: 300px; background: rgba(0, 136, 204, 0.3); bottom: -5%; right: -10%; animation-delay: -4s; }
-    @keyframes pulseGlow { 0% { transform: scale(1); opacity: 0.3; } 100% { transform: scale(1.2); opacity: 0.6; } }
+    .glow-red, .glow-blue { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.4; animation: pulseGlow 10s infinite alternate; }
+    .glow-red { width: 300px; height: 300px; background: rgba(255, 0, 60, 0.4); top: -10%; left: -20%; }
+    .glow-blue { width: 300px; height: 300px; background: rgba(0, 136, 204, 0.4); bottom: -10%; right: -20%; animation-delay: -5s; }
+    @keyframes pulseGlow { 0% { transform: scale(1); opacity: 0.2; } 100% { transform: scale(1.3); opacity: 0.6; } }
 
     /* Particles */
     .particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .particle { position: absolute; background: #fff; border-radius: 50%; opacity: 0.3; animation: flyUp 8s linear infinite; }
-    @keyframes flyUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; } }
+    .particle { position: absolute; background: #fff; border-radius: 50%; opacity: 0.2; animation: flyUp 10s linear infinite; }
+    @keyframes flyUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 0.5; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
 
     /* --- MAIN LAYOUT --- */
-    .main-container { position: relative; z-index: 10; width: 100%; max-width: 420px; padding: 20px; display: flex; flex-direction: column; gap: 20px; perspective: 1000px; }
+    .main-container { position: relative; z-index: 10; width: 100%; max-width: 400px; padding: 20px; display: flex; flex-direction: column; gap: 20px; perspective: 1000px; }
 
     /* --- PREMIUM PROFILE CARD --- */
     .profile-card {
-      background: rgba(20, 20, 20, 0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; padding: 40px 25px 30px; text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+      background: rgba(15, 15, 15, 0.6); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.08); border-top: 1px solid rgba(255, 255, 255, 0.2); /* Top highlight */
+      border-radius: 24px; padding: 35px 25px 30px; text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.1);
       transform-style: preserve-3d; transition: transform 0.1s ease-out;
     }
     
-    .avatar-wrapper { position: relative; width: 100px; height: 100px; margin: 0 auto 20px; transform: translateZ(30px); }
-    .avatar-glow { position: absolute; inset: -5px; background: linear-gradient(135deg, #ff003c, #0088cc); border-radius: 50%; filter: blur(20px); opacity: 0.6; animation: pulse 3s infinite alternate; }
-    @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.4; } 100% { transform: scale(1.1); opacity: 0.8; } }
-    .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: relative; z-index: 2; border: 3px solid #fff; background: #000; }
+    .avatar-wrapper { position: relative; width: 90px; height: 90px; margin: 0 auto 20px; transform: translateZ(40px); }
+    .avatar-glow { position: absolute; inset: -5px; background: linear-gradient(135deg, #ff003c, #0088cc); border-radius: 50%; filter: blur(15px); opacity: 0.7; animation: pulse 3s infinite alternate; }
+    @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1.05); opacity: 0.9; } }
+    .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: relative; z-index: 2; border: 2px solid rgba(255,255,255,0.8); background: #000; }
     
-    .name { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 4px; transform: translateZ(20px); }
-    .tagline { font-size: 13px; color: #aaa; font-weight: 500; margin-bottom: 25px; transform: translateZ(15px); }
+    .name { font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; transform: translateZ(30px); text-transform: uppercase; background: linear-gradient(90deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .tagline { font-size: 12px; color: #888; font-weight: 500; letter-spacing: 2px; margin-bottom: 25px; transform: translateZ(20px); text-transform: uppercase; }
     
-    .social-links { display: flex; justify-content: center; gap: 15px; transform: translateZ(25px); }
-    .social-btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.05); color: #fff; text-decoration: none; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); }
-    .social-btn:hover, .social-btn:active { transform: translateY(-5px) scale(1.05); background: #fff; color: #000; box-shadow: 0 10px 20px rgba(255,255,255,0.2); }
-    .social-btn svg { width: 22px; height: 22px; fill: currentColor; }
+    .social-links { display: flex; justify-content: center; gap: 15px; transform: translateZ(30px); }
+    .social-btn { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 12px; background: rgba(255,255,255,0.03); color: #fff; text-decoration: none; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.08); }
+    .social-btn:hover, .social-btn:active { transform: translateY(-3px); background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); box-shadow: 0 5px 15px rgba(255,255,255,0.1); }
+    .social-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
     /* --- PREMIUM SEARCH DASHBOARD --- */
     .search-box {
-      background: rgba(20, 20, 20, 0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; padding: 25px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+      background: rgba(15, 15, 15, 0.6); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
     }
-    .search-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 15px; text-align: center; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
-    .input-group { display: flex; gap: 10px; background: #111; padding: 8px; border-radius: 16px; border: 1px solid #333; transition: border 0.3s; }
-    .input-group:focus-within { border-color: #3ea6ff; box-shadow: 0 0 15px rgba(62, 166, 255, 0.2); }
-    .input-group input { flex: 1; background: transparent; border: none; padding: 10px 15px; color: #fff; font-size: 16px; outline: none; font-weight: 500; }
-    .input-group input::placeholder { color: #666; }
+    .search-box h3 { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 15px; text-align: center; letter-spacing: 2px; text-transform: uppercase; color: #ccc; }
+    .input-group { display: flex; gap: 10px; background: #080808; padding: 6px; border-radius: 16px; border: 1px solid #222; transition: all 0.3s; }
+    .input-group:focus-within { border-color: #3ea6ff; box-shadow: 0 0 20px rgba(62, 166, 255, 0.15); }
+    .input-group input { flex: 1; background: transparent; border: none; padding: 12px 15px; color: #fff; font-size: 16px; outline: none; font-weight: 500; font-family: 'Outfit'; }
+    .input-group input::placeholder { color: #444; }
     .search-btn {
-      padding: 0 20px; background: #fff; color: #000; border: none; border-radius: 12px;
-      font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+      padding: 0 22px; background: linear-gradient(135deg, #3ea6ff, #005bb5); color: #fff; border: none; border-radius: 12px;
+      font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px;
     }
-    .search-btn:hover, .search-btn:active { background: #ccc; transform: scale(0.95); }
+    .search-btn:hover, .search-btn:active { transform: scale(0.95); box-shadow: 0 0 15px rgba(62, 166, 255, 0.4); }
 
     /* --- BUTTONS --- */
     .action-btn {
-      width: 100%; padding: 18px; background: #fff; color: #000; border: none; border-radius: 18px;
-      font-size: 16px; font-weight: 800; cursor: pointer; transition: all 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px;
-      box-shadow: 0 10px 25px rgba(255,255,255,0.15); text-transform: uppercase; letter-spacing: 1px;
+      width: 100%; padding: 18px; background: #fff; color: #000; border: none; border-radius: 16px;
+      font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; 
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      text-transform: uppercase; letter-spacing: 1px;
     }
-    .action-btn:hover, .action-btn:active { background: #ccc; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,255,255,0.25); }
+    .action-btn:hover, .action-btn:active { background: #ccc; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255,255,255,0.2); }
     .action-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
     /* ========================================= */
@@ -88,63 +90,64 @@
     .modal-overlay.active { opacity: 1; pointer-events: all; }
 
     .modal-content {
-      background: #0f0f0f; width: 100%; max-width: 400px; max-height: 85vh;
-      border-radius: 28px; display: flex; flex-direction: column;
+      background: #0a0a0a; width: 100%; max-width: 380px; max-height: 85vh;
+      border-radius: 24px; display: flex; flex-direction: column;
       transform: translateY(50px) scale(0.95); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.9); border: 1px solid #333; overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.05); overflow: hidden;
     }
     .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
 
-    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #222; flex-shrink: 0; background: rgba(15,15,15,0.9); backdrop-filter: blur(10px);}
-    .modal-header h3 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
-    .close-btn { background: #222; border: none; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; color: #fff; transition: all 0.2s; }
-    .close-btn:hover, .close-btn:active { background: #444; transform: rotate(90deg); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #1a1a1a; flex-shrink: 0; background: #0a0a0a;}
+    .modal-header h3 { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
+    .close-btn { background: #1a1a1a; border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; color: #fff; transition: all 0.2s; }
+    .close-btn:hover, .close-btn:active { background: #333; transform: rotate(90deg); }
 
     /* Modal Body */
     .modal-body { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; }
-    .modal-body::-webkit-scrollbar { width: 5px; }
-    .modal-body::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; }
+    .modal-body::-webkit-scrollbar { width: 4px; }
+    .modal-body::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
 
     /* Premium Result Cards */
     .record-card {
-      background: #151515; border: 1px solid #2a2a2a; border-radius: 16px; padding: 20px; margin-bottom: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: all 0.3s;
+      background: #0f0f0f; border: 1px solid #222; border-radius: 16px; padding: 20px; margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: all 0.3s; position: relative; overflow: hidden;
     }
-    .record-card:hover { border-color: #3ea6ff; transform: translateY(-2px); }
-    .record-card p { font-size: 14px; margin-bottom: 10px; color: #ddd; line-height: 1.5; border-bottom: 1px dashed #333; padding-bottom: 10px; display: flex; align-items: flex-start; }
+    .record-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #3ea6ff; }
+    .record-card p { font-size: 14px; margin-bottom: 10px; color: #aaa; line-height: 1.5; border-bottom: 1px dashed #222; padding-bottom: 10px; display: flex; align-items: flex-start; }
     .record-card p:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .record-card span { font-weight: 700; color: #3ea6ff; width: 90px; flex-shrink: 0; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; padding-top: 2px;}
+    .record-card span.lbl { font-weight: 600; color: #666; width: 85px; flex-shrink: 0; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; padding-top: 3px;}
+    .record-card span.val { font-weight: 500; color: #fff; font-size: 14px;}
 
     /* Loader */
-    .loader { text-align: center; color: #3ea6ff; font-size: 14px; padding: 30px; display: none; font-weight: 600; letter-spacing: 1px;}
+    .loader { text-align: center; color: #3ea6ff; font-size: 14px; padding: 30px; display: none; font-weight: 600; letter-spacing: 1px; font-family: 'Rajdhani';}
 
     /* Comments List */
     .comments-list { display: flex; flex-direction: column; gap: 20px; }
-    .add-comment { display: flex; gap: 15px; padding: 15px 20px; border-bottom: 1px solid #222; flex-shrink: 0; background: #0f0f0f;}
-    .user-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #3ea6ff, #005bb5); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; box-shadow: 0 5px 10px rgba(0,0,0,0.3);}
+    .add-comment { display: flex; gap: 12px; padding: 15px 20px; border-bottom: 1px solid #1a1a1a; flex-shrink: 0; background: #0f0f0f;}
+    .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #3ea6ff, #005bb5); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
     .input-area { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-    .input-area input { width: 100%; background: #111; border: 1px solid #333; border-radius: 12px; padding: 12px 15px; color: #fff; font-size: 14px; outline: none; transition: all 0.3s;}
-    .input-area input:focus { border-color: #3ea6ff; box-shadow: 0 0 10px rgba(62,166,255,0.2); }
+    .input-area input { width: 100%; background: #151515; border: 1px solid #222; border-radius: 10px; padding: 12px 15px; color: #fff; font-size: 13px; outline: none; transition: all 0.3s; font-family: 'Outfit';}
+    .input-area input:focus { border-color: #3ea6ff; }
     .input-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 5px; }
-    .btn-cancel { background: transparent; border: none; color: #aaa; font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 20px; cursor: pointer; transition: all 0.2s;}
-    .btn-cancel:hover, .btn-cancel:active { background: #222; color: #fff; }
-    .btn-submit { background: #fff; border: none; color: #000; font-size: 13px; font-weight: 700; padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: all 0.2s;}
-    .btn-submit:hover, .btn-submit:active { background: #ccc; transform: scale(0.95);}
+    .btn-cancel { background: transparent; border: none; color: #666; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s;}
+    .btn-cancel:hover { color: #fff; }
+    .btn-submit { background: #fff; border: none; color: #000; font-size: 12px; font-weight: 700; padding: 6px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-family: 'Rajdhani'; letter-spacing: 0.5px; text-transform: uppercase;}
+    .btn-submit:hover { background: #ccc; }
 
-    .comment { display: flex; gap: 15px; }
+    .comment { display: flex; gap: 12px; }
     .c-body { display: flex; flex-direction: column; width: 100%; }
-    .c-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .c-name { font-size: 14px; font-weight: 700; color: #fff; }
-    .c-time { font-size: 12px; color: #777; font-weight: 500;}
-    .c-text { font-size: 14px; color: #ccc; line-height: 1.5; margin-bottom: 10px; word-wrap: break-word;}
+    .c-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .c-name { font-size: 14px; font-weight: 700; color: #eee; }
+    .c-time { font-size: 11px; color: #555; font-weight: 500;}
+    .c-text { font-size: 13px; color: #aaa; line-height: 1.5; margin-bottom: 8px; word-wrap: break-word;}
     .c-actions { display: flex; align-items: center; gap: 15px; }
-    .action-btn-sm { background: transparent; border: none; color: #3ea6ff; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;}
-    .action-btn-sm:hover { color: #fff; text-decoration: underline; }
+    .action-btn-sm { background: transparent; border: none; color: #666; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;}
+    .action-btn-sm:hover { color: #3ea6ff; }
     
     .reply-section { display: none; margin-top: 12px; flex-direction: column; gap: 8px; }
-    .reply-section input { width: 100%; background: #111; border: 1px solid #333; border-radius: 10px; padding: 10px; color: #fff; font-size: 13px; outline: none; }
+    .reply-section input { width: 100%; background: #151515; border: 1px solid #222; border-radius: 10px; padding: 10px; color: #fff; font-size: 13px; outline: none; font-family: 'Outfit';}
     .reply-section input:focus { border-color: #3ea6ff; }
-    .nested-replies { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; padding-left: 15px; border-left: 2px solid #333; }
+    .nested-replies { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; padding-left: 15px; border-left: 2px solid #222; }
   </style>
 </head>
 <body>
@@ -162,8 +165,8 @@
         <div class="avatar-glow"></div>
         <img class="avatar-img" src="https://ui-avatars.com/api/?name=Niraj&background=111&color=fff&size=150" alt="Profile">
       </div>
-      <h1 class="name">Tech Night Classes</h1>
-      <p class="tagline">Learn. Code. Build.</p>
+      <h1 class="name">Tech Night</h1>
+      <p class="tagline">Learn • Code • Build</p>
       
       <div class="social-links">
         <a class="social-btn" href="https://youtube.com/@technightclasses" target="_blank">
@@ -180,17 +183,17 @@
 
     <!-- Number Info Tool -->
     <div class="search-box">
-      <h3>Number Info</h3>
+      <h3>Data Search</h3>
       <div class="input-group">
-        <input type="text" id="numberInput" placeholder="9876543210" maxlength="15">
-        <button class="search-btn" onclick="searchNumber()">Search</button>
+        <input type="text" id="numberInput" placeholder="Enter Number" maxlength="15">
+        <button class="search-btn" onclick="searchNumber()">Go</button>
       </div>
     </div>
 
     <!-- Read Comments Button -->
     <button class="action-btn" onclick="openModal('commentsModal')">
       <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
-      Comments (<span id="total-count">0</span>)
+      Feed (<span id="total-count">0</span>)
     </button>
   </div>
 
@@ -200,7 +203,7 @@
   <div class="modal-overlay" id="numberModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>Search Results</h3>
+        <h3>Results</h3>
         <button class="close-btn" onclick="closeModal('numberModal')">
           <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -215,7 +218,7 @@
   <div class="modal-overlay" id="commentsModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>Comments (<span id="modal-count">0</span>)</h3>
+        <h3>Feed (<span id="modal-count">0</span>)</h3>
         <button class="close-btn" onclick="closeModal('commentsModal')">
           <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -225,7 +228,7 @@
         <div class="user-avatar">Y</div>
         <div class="input-area">
           <input type="text" id="nameInput" placeholder="Your Name" maxlength="20">
-          <input type="text" id="commentInput" placeholder="Add a comment..." maxlength="300" onkeypress="handleKeyPress(event)">
+          <input type="text" id="commentInput" placeholder="Write something..." maxlength="300" onkeypress="handleKeyPress(event)">
           <div class="input-actions">
             <button class="btn-cancel" onclick="clearInput()">Cancel</button>
             <button class="btn-submit" onclick="addComment()">Post</button>
@@ -234,7 +237,7 @@
       </div>
 
       <div class="modal-body comments-list" id="commentsList">
-        <div class="loader">Loading comments...</div>
+        <div class="loader">Loading feed...</div>
       </div>
     </div>
   </div>
@@ -284,7 +287,7 @@
       let count = 0;
       
       if (snapshot.empty) {
-        commentsList.innerHTML = `<p style="color: #aaa; font-size: 14px; text-align:center;">No comments yet. Be the first!</p>`;
+        commentsList.innerHTML = `<p style="color: #555; font-size: 13px; text-align:center;">No feed yet. Be the first!</p>`;
         document.getElementById('total-count').innerText = "0";
         document.getElementById('modal-count').innerText = "0";
         return;
@@ -307,13 +310,13 @@
           data.replies.forEach(reply => {
             repliesHTML += `
               <div class="comment">
-                <div class="user-avatar" style="width: 30px; height: 30px; font-size: 12px; background: #333;">${reply.name.charAt(0)}</div>
+                <div class="user-avatar" style="width: 28px; height: 28px; font-size: 11px; background: #222;">${reply.name.charAt(0)}</div>
                 <div class="c-body">
                   <div class="c-header">
                     <span class="c-name" style="font-size: 13px;">${reply.name}</span>
-                    <span class="c-time" style="font-size: 11px;">${reply.time || 'Just now'}</span>
+                    <span class="c-time" style="font-size: 10px;">${reply.time || 'Just now'}</span>
                   </div>
-                  <div class="c-text" style="font-size: 13px;">${reply.text}</div>
+                  <div class="c-text" style="font-size: 12px;">${reply.text}</div>
                 </div>
               </div>
             `;
@@ -339,10 +342,10 @@
 
             <div class="reply-section" id="reply-section-${docId}">
               <input type="text" id="reply-name-${docId}" placeholder="Your Name...">
-              <input type="text" id="reply-text-${docId}" placeholder="Write a reply..." onkeypress="handleReplyKeyPress(event, '${docId}')">
+              <input type="text" id="reply-text-${docId}" placeholder="Reply..." onkeypress="handleReplyKeyPress(event, '${docId}')">
               <div style="display:flex; justify-content:flex-end; gap:5px; margin-top:8px;">
-                <button class="btn-cancel" style="padding: 6px 12px; font-size:11px;" onclick="toggleReply('${docId}')">Cancel</button>
-                <button class="btn-submit" style="padding: 6px 12px; font-size:11px;" onclick="postReply('${docId}')">Reply</button>
+                <button class="btn-cancel" onclick="toggleReply('${docId}')">Cancel</button>
+                <button class="btn-submit" onclick="postReply('${docId}')">Send</button>
               </div>
             </div>
 
@@ -413,7 +416,7 @@
     const particleCount = window.innerWidth < 768 ? 20 : 40; 
     for (let i = 0; i < particleCount; i++) {
       let particle = document.createElement('div'); particle.classList.add('particle');
-      let size = Math.random() * 4 + 1 + 'px'; particle.style.width = size; particle.style.height = size;
+      let size = Math.random() * 3 + 1 + 'px'; particle.style.width = size; particle.style.height = size;
       particle.style.left = Math.random() * 100 + '%'; particle.style.animationDuration = Math.random() * 6 + 4 + 's';
       particle.style.animationDelay = Math.random() * 5 + 's'; particlesContainer.appendChild(particle);
     }
@@ -456,9 +459,10 @@
       }
 
       openModal('numberModal');
-      resultBody.innerHTML = '<div class="loader" style="display:block;">🔍 Fetching Data...</div>';
+      resultBody.innerHTML = '<div class="loader" style="display:block;">🔍 Scanning Database...</div>';
 
       try {
+        // API Link waisa hi hai
         const BACKEND_URL = `https://number-api-backend.onrender.com/api/search?q=${cleanNumber}`;
         
         const response = await fetch(BACKEND_URL);
@@ -473,8 +477,8 @@
 
         if (records.length === 0) {
           resultBody.innerHTML = `<div style="text-align:center; padding:30px;">
-            <h4 style="color:#ff4d4d; margin-bottom:10px; font-size:18px;">No Data Found!</h4>
-            <p style="color:#aaa; font-size:14px;">Is number (${cleanNumber}) ki koi information nahi mili.</p>
+            <h4 style="color:#ff4d4d; margin-bottom:10px; font-size:18px; font-family:'Rajdhani'; text-transform:uppercase;">No Data Found</h4>
+            <p style="color:#888; font-size:13px;">Is number (${cleanNumber}) ki koi information nahi mili.</p>
           </div>`;
           return;
         }
@@ -489,11 +493,11 @@
           }
         });
 
-        let html = `<p style="margin-bottom:20px; color:#3ea6ff; font-weight:700; text-align:center; font-size:15px; letter-spacing:0.5px;">Found ${uniqueRecords.length} records for: ${cleanNumber}</p>`;
+        let html = `<p style="margin-bottom:20px; color:#3ea6ff; font-weight:700; text-align:center; font-size:14px; letter-spacing:1px; font-family:'Rajdhani'; text-transform:uppercase;">Found ${uniqueRecords.length} records for ${cleanNumber}</p>`;
         
         uniqueRecords.slice(0, 30).forEach((rec, index) => {
           html += `<div class="record-card">`;
-          html += `<p style="justify-content:center; color:#3ea6ff; font-weight:800; border:none; font-size:15px; margin-bottom:15px; letter-spacing:1px;">RECORD ${index + 1}</p>`;
+          html += `<p style="justify-content:center; color:#fff; font-weight:800; border:none; font-size:16px; margin-bottom:15px; letter-spacing:1px; font-family:'Rajdhani';">RECORD ${index + 1}</p>`;
           
           const fields = [
             { key: 'name', label: 'Name' }, { key: 'fname', label: 'Father' },
@@ -508,7 +512,7 @@
               if (f.key === 'address') {
                 val = String(val).replace(/!/g, ', ').replace(/\s+/g, ' ').trim();
               }
-              html += `<p><span>${f.label}:</span> <span style="font-weight:500; color:#fff; width:auto;">${String(val).toUpperCase()}</span></p>`;
+              html += `<p><span class="lbl">${f.label}</span> <span class="val">${String(val).toUpperCase()}</span></p>`;
             }
           });
           html += `</div>`;
@@ -519,8 +523,8 @@
       } catch (error) {
         console.error("API Error:", error);
         resultBody.innerHTML = `<div style="text-align:center; padding:30px;">
-            <h4 style="color:#ff4d4d; margin-bottom:10px; font-size:18px;">Server Down!</h4>
-            <p style="color:#aaa; font-size:14px;">Api se data nahi aa raha. Thodi der baad try karein.</p>
+            <h4 style="color:#ff4d4d; margin-bottom:10px; font-size:18px; font-family:'Rajdhani'; text-transform:uppercase;">Server Error</h4>
+            <p style="color:#888; font-size:13px;">Api se data nahi aa raha. Thodi der baad try karein.</p>
           </div>`;
       }
     }
