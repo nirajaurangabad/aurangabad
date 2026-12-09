@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech Night Classes | Premium</title>
+  <title>Tech Night Classes | Premium Tools</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
   <style>
     /* Base & Reset */
@@ -11,136 +11,130 @@
     body {
       min-height: 100vh; display: flex; justify-content: center; align-items: center;
       background-color: #050505; color: #f1f1f1; font-family: 'Roboto', sans-serif; 
-      overflow: hidden; perspective: 1200px; /* 3D Ke liye zaroori */
+      overflow: hidden; perspective: 1200px;
     }
 
-    /* --- LIVE NIGHT GLOWING BACKGROUND --- */
-    .bg-glow {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden;
-    }
-    .glow-red, .glow-blue {
-      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.6;
-      animation: pulseGlow 6s infinite alternate;
-    }
+    /* Background */
+    .bg-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; }
+    .glow-red, .glow-blue { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.6; animation: pulseGlow 6s infinite alternate; }
     .glow-red { width: 350px; height: 350px; background: rgba(255, 0, 60, 0.4); top: -10%; left: -10%; }
     .glow-blue { width: 300px; height: 300px; background: rgba(0, 136, 204, 0.4); bottom: -10%; right: -10%; animation-delay: -3s; }
-    
-    @keyframes pulseGlow {
-      0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
-      100% { transform: scale(1.3) translate(30px, 30px); opacity: 0.7; }
-    }
+    @keyframes pulseGlow { 0% { transform: scale(1) translate(0, 0); opacity: 0.3; } 100% { transform: scale(1.3) translate(30px, 30px); opacity: 0.7; } }
 
-    /* Particles */
     .particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
     .particle { position: absolute; background: #fff; border-radius: 50%; opacity: 0.4; animation: flyUp 6s linear infinite; }
     @keyframes flyUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 0.8; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
 
-    /* --- MAIN LAYOUT --- */
     .main-container { position: relative; z-index: 10; width: 100%; max-width: 400px; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
 
-    /* --- Premium Profile Card --- */
+    /* Profile Card */
     .profile-card {
       background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
       border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 45px 30px 35px; text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-      animation: fadeIn 0.6s ease;
-      /* 🔥 Mobile Animation Fixes 🔥 */
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.1s ease-out;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8); animation: fadeIn 0.6s ease; transform-style: preserve-3d;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     
-    /* AVATAR */
     .avatar-wrapper { position: relative; width: 110px; height: 110px; margin: 0 auto 25px; }
     .avatar-glow { position: absolute; inset: -4px; background: linear-gradient(135deg, #ff003c, #0088cc); border-radius: 50%; filter: blur(15px); opacity: 0.7; animation: pulse 3s infinite alternate; }
     @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1.05); opacity: 0.9; } }
-    .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: relative; z-index: 2; border: 3px solid #fff; background: #000; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+    .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: relative; z-index: 2; border: 3px solid #fff; background: #000; }
     
-    /* Text */
-    .name { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 5px; }
-    .tagline { font-size: 13px; color: #aaa; font-weight: 500; margin-bottom: 25px; }
+    .name { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 5px; }
+    .tagline { font-size: 13px; color: #aaa; margin-bottom: 25px; }
     
-    /* Social Icons */
     .social-links { display: flex; justify-content: center; gap: 15px; }
     .social-btn { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.05); }
-    .social-btn:hover, .social-btn:active { transform: translateY(-3px) scale(1.05); }
-    .social-btn.yt:hover, .social-btn.yt:active { background: #ff0000; box-shadow: 0 0 15px rgba(255,0,0,0.6); border-color: #ff0000;}
-    .social-btn.gh:hover, .social-btn.gh:active { background: #fff; color: #000; box-shadow: 0 0 15px rgba(255,255,255,0.4); border-color: #fff;}
-    .social-btn.tg:hover, .social-btn.tg:active { background: #0088cc; box-shadow: 0 0 15px rgba(0,136,204,0.6); border-color: #0088cc;}
+    .social-btn:hover, .social-btn:active { transform: translateY(-3px); background: #fff; color: #000; }
     .social-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
-    /* Open Comments Button */
-    .open-comments-btn {
+    /* Buttons */
+    .action-btn {
       width: 100%; padding: 16px; background: #fff; color: #000; border: none; border-radius: 14px;
-      font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s;
-      display: flex; justify-content: center; align-items: center; gap: 10px;
+      font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px;
       box-shadow: 0 10px 25px rgba(255,255,255,0.2);
     }
-    .open-comments-btn:hover, .open-comments-btn:active { background: #ccc; transform: translateY(-2px); box-shadow: 0 15px 30px rgba(255,255,255,0.3);}
-    .open-comments-btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .action-btn:hover, .action-btn:active { background: #ccc; transform: translateY(-2px); }
+    .action-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
-    /* ========================================= */
-    /* 💬 COMMENTS MODAL (POPUP) CSS */
-    /* ========================================= */
+    /* Search Box */
+    .search-box {
+      background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px; padding: 25px; display: flex; flex-direction: column; gap: 15px;
+    }
+    .search-box h3 { font-family: 'Oswald', sans-serif; font-size: 20px; margin-bottom: 5px; text-align: center; color: #fff;}
+    .input-group { display: flex; gap: 10px; }
+    .input-group input {
+      flex: 1; padding: 15px; background: #111; border: 1px solid #333; border-radius: 12px;
+      color: #fff; font-size: 15px; outline: none; transition: border 0.3s;
+    }
+    .input-group input:focus { border-color: #3ea6ff; }
+    .search-btn {
+      padding: 0 20px; background: #3ea6ff; color: #0f0f0f; border: none; border-radius: 12px;
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .search-btn:hover { background: #65b8ff; transform: scale(1.05); }
+
+    /* Modal Base */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      z-index: 100; display: flex; justify-content: center; align-items: center;
+      background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 100;
+      display: flex; justify-content: center; align-items: center;
       opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
     .modal-overlay.active { opacity: 1; pointer-events: all; }
 
-    .comments-modal {
-      background: #0f0f0f; width: 100%; max-width: 400px; height: 85vh; max-height: 700px;
+    .modal-content {
+      background: #0f0f0f; width: 100%; max-width: 400px; max-height: 85vh;
       border-radius: 24px; display: flex; flex-direction: column;
       transform: translateY(50px) scale(0.95); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #333; overflow: hidden;
     }
-    .modal-overlay.active .comments-modal { transform: translateY(0) scale(1); }
+    .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
 
-    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid #222; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid #222; flex-shrink: 0;}
     .modal-header h3 { font-size: 16px; font-weight: 500; }
     .close-btn { background: #222; border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; color: #fff; transition: background 0.2s; }
     .close-btn:hover, .close-btn:active { background: #444; }
-    .close-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-    .add-comment { display: flex; gap: 15px; padding: 15px 20px; border-bottom: 1px solid #222; flex-shrink: 0; background: #0f0f0f;}
+    /* Modal Body (Scrollable) */
+    .modal-body { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; }
+    .modal-body::-webkit-scrollbar { width: 6px; }
+    .modal-body::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+    /* Result Records */
+    .record-card {
+      background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 15px; margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .record-card p { font-size: 13px; margin-bottom: 8px; color: #ddd; line-height: 1.4; border-bottom: 1px dashed #333; padding-bottom: 8px; display: flex;}
+    .record-card p:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .record-card span { font-weight: 700; color: #3ea6ff; width: 90px; flex-shrink: 0;}
+
+    .loader { text-align: center; color: #888; font-size: 13px; padding: 20px; display: none;}
+
+    /* Comments List specific */
+    .comments-list { display: flex; flex-direction: column; gap: 20px; }
+    .add-comment { display: flex; gap: 15px; padding: 15px 20px; border-bottom: 1px solid #222; flex-shrink: 0; }
     .user-avatar { width: 35px; height: 35px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
     .input-area { width: 100%; display: flex; flex-direction: column; gap: 8px; }
     .input-area input { width: 100%; background: transparent; border: none; border-bottom: 1px solid #333; padding: 5px 0; color: #fff; font-size: 13px; outline: none; }
     .input-area input:focus { border-bottom: 1px solid #3ea6ff; }
     .input-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 5px; }
     .btn-cancel { background: transparent; border: none; color: #aaa; font-size: 13px; padding: 6px 12px; border-radius: 18px; cursor: pointer; }
-    .btn-cancel:hover, .btn-cancel:active { background: #222; }
     .btn-submit { background: #3ea6ff; border: none; color: #0f0f0f; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 18px; cursor: pointer; }
-    .btn-submit:hover, .btn-submit:active { background: #65b8ff; }
 
-    .comments-list { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 20px; -webkit-overflow-scrolling: touch; }
-    .comments-list::-webkit-scrollbar { width: 6px; }
-    .comments-list::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-
-    .comment { display: flex; gap: 12px; animation: slideIn 0.3s ease forwards; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    
+    .comment { display: flex; gap: 12px; }
     .c-body { display: flex; flex-direction: column; width: 100%; }
     .c-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
     .c-name { font-size: 13px; font-weight: 500; color: #f1f1f1; }
     .c-time { font-size: 11px; color: #aaa; }
-    .c-text { font-size: 13px; color: #f1f1f1; line-height: 1.4; word-wrap: break-word; white-space: pre-wrap; margin-bottom: 8px; }
-
+    .c-text { font-size: 13px; color: #f1f1f1; line-height: 1.4; margin-bottom: 8px; }
     .c-actions { display: flex; align-items: center; gap: 15px; }
-    .action-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: #aaa; font-size: 12px; font-weight: 500; cursor: pointer; transition: color 0.2s; padding: 4px 8px; border-radius: 18px; }
-    .action-btn:hover, .action-btn:active { color: #f1f1f1; background: #222; }
-    .action-btn.reply { font-weight: 700; color: #f1f1f1; }
-
+    .action-btn-sm { background: transparent; border: none; color: #aaa; font-size: 12px; font-weight: 700; cursor: pointer; }
     .reply-section { display: none; margin-top: 10px; flex-direction: column; gap: 8px; }
-    .reply-section input { width: 100%; background: transparent; border: none; border-bottom: 1px solid #444; padding: 5px 0; color: #fff; font-size: 13px; outline: none; transition: border 0.3s; }
-    .reply-section input:focus { border-bottom: 1px solid #3ea6ff; }
-    .reply-section input::placeholder { color: #888; }
-
+    .reply-section input { width: 100%; background: transparent; border: none; border-bottom: 1px solid #444; padding: 5px 0; color: #fff; font-size: 13px; outline: none; }
     .nested-replies { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding-left: 10px; border-left: 2px solid #222; }
-    .loader { text-align: center; color: #888; font-size: 13px; padding: 20px; }
   </style>
 </head>
 <body>
@@ -152,42 +146,67 @@
   <div class="particles" id="particles"></div>
 
   <div class="main-container">
+    <!-- Profile Card -->
     <div class="profile-card" id="card">
-      
       <div class="avatar-wrapper">
         <div class="avatar-glow"></div>
         <img class="avatar-img" src="https://ui-avatars.com/api/?name=Niraj&background=000&color=fff&size=150" alt="Profile">
       </div>
-      
       <h1 class="name">Tech Night Classes</h1>
       <p class="tagline">Learn. Code. Build.</p>
       
       <div class="social-links">
-        <a class="social-btn yt" href="https://youtube.com/@technightclasses" target="_blank">
+        <a class="social-btn" href="https://youtube.com/@technightclasses" target="_blank">
           <svg viewBox="0 0 24 24"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
         </a>
-        <a class="social-btn gh" href="https://github.com/nirajaurangabad" target="_blank">
+        <a class="social-btn" href="https://github.com/nirajaurangabad" target="_blank">
           <svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
         </a>
-        <a class="social-btn tg" href="https://t.me/yourusername" target="_blank">
+        <a class="social-btn" href="https://t.me/yourusername" target="_blank">
           <svg viewBox="0 0 24 24"><path d="M23.9 3.7l-3.6 17c-.3 1.2-1 1.5-2 .9l-5.5-4-2.6 2.5c-.3.3-.5.5-1.1.5l.4-5.6 10.2-9.2c.4-.4-.1-.6-.7-.2L6.5 13.1.9 11.4c-1.2-.4-1.2-1.2.3-1.8L22.3 2c1-.4 1.9.2 1.6 1.7z"/></svg>
         </a>
       </div>
     </div>
 
-    <button class="open-comments-btn" onclick="openModal()">
+    <!-- Number Info Tool -->
+    <div class="search-box">
+      <h3>Number Info</h3>
+      <div class="input-group">
+        <input type="text" id="numberInput" placeholder="Enter Number (e.g. 9876543210)" maxlength="15">
+        <button class="search-btn" onclick="searchNumber()">Search</button>
+      </div>
+    </div>
+
+    <!-- Read Comments Button -->
+    <button class="action-btn" onclick="openModal('commentsModal')">
       <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
       Read Comments (<span id="total-count">0</span>)
     </button>
   </div>
 
-  <!-- COMMENTS MODAL -->
-  <div class="modal-overlay" id="commentsModal" onclick="closeModalOnOutsideClick(event)">
-    <div class="comments-modal" onclick="event.stopPropagation()">
-      
+  <!-- ================= MODALS ================= -->
+
+  <!-- Number Info Modal -->
+  <div class="modal-overlay" id="numberModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Search Results</h3>
+        <button class="close-btn" onclick="closeModal('numberModal')">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="numberResultBody">
+        <!-- Results go here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Comments Modal -->
+  <div class="modal-overlay" id="commentsModal">
+    <div class="modal-content">
       <div class="modal-header">
         <h3>Comments (<span id="modal-count">0</span>)</h3>
-        <button class="close-btn" onclick="closeModal()">
+        <button class="close-btn" onclick="closeModal('commentsModal')">
           <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
@@ -204,12 +223,14 @@
         </div>
       </div>
 
-      <div class="comments-list" id="commentsList">
+      <div class="modal-body comments-list" id="commentsList">
         <div class="loader">Loading comments...</div>
       </div>
     </div>
   </div>
 
+  <!-- ================= SCRIPTS ================= -->
+  
   <!-- Firebase Script -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -303,7 +324,7 @@
             <div class="c-text">${data.text}</div>
             
             <div class="c-actions">
-              <button class="action-btn reply" onclick="toggleReply('${docId}')">Reply</button>
+              <button class="action-btn-sm" onclick="toggleReply('${docId}')">Reply</button>
             </div>
 
             <div class="reply-section" id="reply-section-${docId}">
@@ -324,10 +345,6 @@
       document.getElementById('total-count').innerText = count;
       document.getElementById('modal-count').innerText = count;
     });
-
-    window.openModal = function() { document.getElementById('commentsModal').classList.add('active'); }
-    window.closeModal = function() { document.getElementById('commentsModal').classList.remove('active'); }
-    window.closeModalOnOutsideClick = function(event) { if(event.target.id === 'commentsModal') closeModal(); }
 
     window.addComment = async function() {
       const nameInput = document.getElementById('nameInput');
@@ -373,8 +390,15 @@
 
     window.handleKeyPress = function(event) { if (event.key === "Enter") window.addComment(); }
     window.handleReplyKeyPress = function(event, docId) { if (event.key === "Enter") window.postReply(docId); }
+  </script>
 
-    // Mobile-friendly Particles
+  <!-- UI & API Logic Script -->
+  <script>
+    // Modal Toggles
+    window.openModal = function(id) { document.getElementById(id).classList.add('active'); }
+    window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); }
+
+    // Particles
     const particlesContainer = document.getElementById('particles');
     const particleCount = window.innerWidth < 768 ? 20 : 40; 
     for (let i = 0; i < particleCount; i++) {
@@ -384,44 +408,92 @@
       particle.style.animationDelay = Math.random() * 5 + 's'; particlesContainer.appendChild(particle);
     }
 
-    // 🌟 3D EFFECT (PC + Mobile) 🌟
+    // 3D Card
     const card = document.getElementById('card');
-    
-    // PC Mouse Move
     card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect(); 
-      const x = e.clientX - rect.left; 
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2; 
-      const centerY = rect.height / 2;
+      const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+      const centerX = rect.width / 2; const centerY = rect.height / 2;
       card.style.transform = `rotateX(${((y - centerY) / centerY) * -10}deg) rotateY(${((x - centerX) / centerX) * 10}deg)`;
     });
-    
-    card.addEventListener('mouseleave', () => { 
-      card.style.transform = `rotateX(0) rotateY(0)`; 
-      card.style.transition = 'transform 0.4s ease'; 
-    });
-    
-    card.addEventListener('mouseenter', () => { 
-      card.style.transition = 'transform 0.1s ease-out'; 
-    });
+    card.addEventListener('mouseleave', () => { card.style.transform = `rotateX(0) rotateY(0)`; card.style.transition = 'transform 0.4s ease'; });
+    card.addEventListener('mouseenter', () => { card.style.transition = 'transform 0.1s ease-out'; });
 
-    // 📱 Android Mobile Touch Effect (Swipe to Tilt)
-    card.addEventListener('touchmove', (e) => {
-      const touch = e.touches[0];
-      const rect = card.getBoundingClientRect(); 
-      const x = touch.clientX - rect.left; 
-      const y = touch.clientY - rect.top;
-      const centerX = rect.width / 2; 
-      const centerY = rect.height / 2;
-      // Mobile me tilt thoda kam rakha hai taaki zyada na hile
-      card.style.transform = `rotateX(${((y - centerY) / centerY) * -8}deg) rotateY(${((x - centerX) / centerX) * 8}deg)`;
-    }, { passive: true });
+    // ==========================================
+    // 🔥 NUMBER INFO API INTEGRATION 🔥
+    // ==========================================
+    window.searchNumber = async function() {
+      const numberInput = document.getElementById('numberInput').value.trim();
+      const resultBody = document.getElementById('numberResultBody');
+      
+      if (!numberInput) {
+        alert("Bhai, number toh daal!");
+        return;
+      }
 
-    card.addEventListener('touchend', () => {
-      card.style.transform = `rotateX(0) rotateY(0)`; 
-      card.style.transition = 'transform 0.4s ease'; 
-    });
-  </script>
-</body>
-</html>
+      const cleanNumber = numberInput.replace(/[+\s-]/g, '');
+      if (!/^\d{10,15}$/.test(cleanNumber)) {
+        alert("Invalid number format! (10-15 digits)");
+        return;
+      }
+
+      openModal('numberModal');
+      resultBody.innerHTML = '<div class="loader" style="display:block;">🔍 Searching records...</div>';
+
+      try {
+        // Tera naya backend link
+        const BACKEND_URL = `https://number-api-backend.onrender.com/api/search?q=${cleanNumber}`;
+        
+        const response = await fetch(BACKEND_URL);
+        const data = await response.json();
+
+        // Response format parse karna
+        let records = [];
+        if (Array.isArray(data)) {
+          records = data;
+        } else if (data && typeof data === 'object') {
+          records = data.data || data.result || data.results || [];
+        }
+
+        if (records.length === 0) {
+          resultBody.innerHTML = `<div style="text-align:center; padding:20px;">
+            <h4 style="color:#ff4d4d; margin-bottom:10px;">No Data Found!</h4>
+            <p style="color:#aaa; font-size:13px;">Is number (${cleanNumber}) ki koi information nahi mili.</p>
+          </div>`;
+          return;
+        }
+
+        // Duplicates hatana
+        const seen = new Set();
+        const uniqueRecords = [];
+        records.forEach(r => {
+          const key = `${r.name || ''}-${r.fname || ''}-${r.address || ''}`.toUpperCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            uniqueRecords.push(r);
+          }
+        });
+
+        // Render Results
+        let html = `<p style="margin-bottom:15px; color:#3ea6ff; font-weight:bold; text-align:center;">Found ${uniqueRecords.length} records for: ${cleanNumber}</p>`;
+        
+        uniqueRecords.slice(0, 30).forEach((rec, index) => {
+          html += `<div class="record-card">`;
+          html += `<p style="text-align:center; color:#3ea6ff; font-weight:bold; border:none; font-size:14px; margin-bottom:12px;">RECORD ${index + 1}</p>`;
+          
+          const fields = [
+            { key: 'name', label: 'NAME' }, { key: 'fname', label: 'FATHER' },
+            { key: 'mobile', label: 'MOBILE' }, { key: 'alt', label: 'ALT' },
+            { key: 'address', label: 'ADDRESS' }, { key: 'circle', label: 'CIRCLE' },
+            { key: 'id', label: 'ID' }, { key: 'email', label: 'EMAIL' }
+          ];
+
+          fields.forEach(f => {
+            let val = rec[f.key];
+            if (val && String(val).toLowerCase() !== 'null' && String(val).trim() !== '') {
+              if (f.key === 'address') {
+                val = String(val).replace(/!/g, ', ').replace(/\s+/g, ' ').trim();
+              }
+              html += `<p><span>${f.label}:</span> ${String(val).toUpperCase()}</p>`;
+            }
+          });
+         
