@@ -496,4 +496,19 @@
               html += `<p><span>${f.label}:</span> ${String(val).toUpperCase()}</p>`;
             }
           });
-         
+          html += `</div>`;
+        });
+
+        resultBody.innerHTML = html;
+
+      } catch (error) {
+        console.error("API Error:", error);
+        resultBody.innerHTML = `<div style="text-align:center; padding:20px;">
+            <h4 style="color:#ff4d4d; margin-bottom:10px;">Server Down!</h4>
+            <p style="color:#aaa; font-size:13px;">Api se data nahi aa raha. Thodi der baad try karein.</p>
+          </div>`;
+      }
+    }
+  </script>
+</body>
+</html>
