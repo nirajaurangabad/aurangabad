@@ -27,6 +27,16 @@
 
     .main-container { position: relative; z-index: 10; width: 100%; max-width: 400px; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
 
+    /* Visitor Counter */
+    .visitor-counter {
+      background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+      padding: 8px 16px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 13px; font-weight: 500; color: #3ea6ff; width: fit-content; margin: 0 auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+    .visitor-counter svg { width: 16px; height: 16px; fill: currentColor; }
+
     /* Profile Card */
     .profile-card {
       background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
@@ -146,6 +156,13 @@
   <div class="particles" id="particles"></div>
 
   <div class="main-container">
+    
+    <!-- 🔥 LIVE VISITOR COUNTER 🔥 -->
+    <div class="visitor-counter">
+      <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      <span id="total-visitors">Loading...</span> Views
+    </div>
+
     <!-- Profile Card -->
     <div class="profile-card" id="card">
       <div class="avatar-wrapper">
@@ -234,7 +251,7 @@
   <!-- Firebase Script -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, arrayUnion, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAQKxwMttIDTGB-eiiGDDeyyUwkQbI6aVA",
@@ -250,6 +267,45 @@
     const db = getFirestore(app);
     const commentsCollection = collection(db, "comments");
 
+    // ==========================================
+    // 🌟 VISITOR COUNTER LOGIC 🌟
+    // ==========================================
+    async function updateVisitorCount() {
+      // Har 6 ghante me ek naya view count hoga (taaki refresh se count na bade)
+      const lastVisit = localStorage.getItem('last_visit_time');
+      const now = new Date().getTime();
+      
+      const statsDocRef = doc(db, "settings", "visitor_stats");
+
+      try {
+        if (!lastVisit || (now - lastVisit) > 6 * 60 * 60 * 1000) {
+          // Naya user (ya 6 ghante baad aaya hai), count badhao
+          await runTransaction(db, async (transaction) => {
+            const sfDoc = await transaction.get(statsDocRef);
+            if (!sfDoc.exists()) {
+              transaction.set(statsDocRef, { total_views: 1 });
+            } else {
+              const newViews = (sfDoc.data().total_views || 0) + 1;
+              transaction.update(statsDocRef, { total_views: newViews });
+            }
+          });
+          localStorage.setItem('last_visit_time', now);
+        }
+
+        // Total views real-time me dikhao (sabko)
+        onSnapshot(statsDocRef, (doc) => {
+          if (doc.exists()) {
+            document.getElementById('total-visitors').innerText = doc.data().total_views;
+          }
+        });
+      } catch (e) { console.error("Visitor count error: ", e); }
+    }
+
+    updateVisitorCount(); // Trigger on page load
+
+    // ==========================================
+    // COMMENTS LOGIC
+    // ==========================================
     function timeAgo(date) {
       if (!date) return "Just now";
       const seconds = Math.floor((new Date() - date) / 1000);
@@ -437,77 +493,79 @@
       }
 
       openModal('numberModal');
-      resultBody.innerHTML = '<div class="loader" style="display:block;">🔍 Searching records...</div>';
+      resultBody.innerHTML = '<div class="loader" style="display:block;">🔍 Scanning Database...</div>';
 
+      let allRecords = [];
+
+      // --- API 1: Render Backend ---
       try {
-        // Tera naya backend link
         const BACKEND_URL = `https://number-api-backend.onrender.com/api/search?q=${cleanNumber}`;
-        
         const response = await fetch(BACKEND_URL);
-        const data = await response.json();
-
-        // Response format parse karna
-        let records = [];
-        if (Array.isArray(data)) {
-          records = data;
-        } else if (data && typeof data === 'object') {
-          records = data.data || data.result || data.results || [];
+        if (response.ok) {
+            const data = await response.json();
+            let recs = Array.isArray(data) ? data : (data.data || data.result || data.results || []);
+            if (recs.length > 0) allRecords = allRecords.concat(recs);
         }
+      } catch (e) { console.log("API 1 failed, trying API 2..."); }
 
-        if (records.length === 0) {
-          resultBody.innerHTML = `<div style="text-align:center; padding:20px;">
-            <h4 style="color:#ff4d4d; margin-bottom:10px;">No Data Found!</h4>
-            <p style="color:#aaa; font-size:13px;">Is number (${cleanNumber}) ki koi information nahi mili.</p>
-          </div>`;
-          return;
+      // --- API 2: Dark Network (New) ---
+      try {
+        const API2_URL = `https://api.darknetwork.site/index.php?api=number_info&key=key_1518e77ee01d71279554ade84aa16f16&search=${cleanNumber}`;
+        const response2 = await fetch(API2_URL);
+        if (response2.ok) {
+            const data2 = await response2.json();
+            let recs2 = Array.isArray(data2) ? data2 : (data2.data || data2.result || data2.results || []);
+            if (recs2.length > 0) allRecords = allRecords.concat(recs2);
         }
+      } catch (e) { console.log("API 2 failed..."); }
 
-        // Duplicates hatana
-        const seen = new Set();
-        const uniqueRecords = [];
-        records.forEach(r => {
-          const key = `${r.name || ''}-${r.fname || ''}-${r.address || ''}`.toUpperCase();
-          if (!seen.has(key)) {
-            seen.add(key);
-            uniqueRecords.push(r);
+      // --- Data Processing ---
+      if (allRecords.length === 0) {
+        resultBody.innerHTML = `<div style="text-align:center; padding:20px;">
+          <h4 style="color:#ff4d4d; margin-bottom:10px;">No Data Found!</h4>
+          <p style="color:#aaa; font-size:13px;">Is number (${cleanNumber}) ki koi information nahi mili.</p>
+        </div>`;
+        return;
+      }
+
+      // Duplicates hatana
+      const seen = new Set();
+      const uniqueRecords = [];
+      allRecords.forEach(r => {
+        const key = `${r.name || ''}-${r.fname || ''}-${r.address || ''}`.toUpperCase();
+        if (!seen.has(key) && key !== '--') {
+          seen.add(key);
+          uniqueRecords.push(r);
+        }
+      });
+
+      // Render Results
+      let html = `<p style="margin-bottom:15px; color:#3ea6ff; font-weight:bold; text-align:center;">Found ${uniqueRecords.length} records for: ${cleanNumber}</p>`;
+      
+      uniqueRecords.slice(0, 30).forEach((rec, index) => {
+        html += `<div class="record-card">`;
+        html += `<p style="text-align:center; color:#3ea6ff; font-weight:bold; border:none; font-size:14px; margin-bottom:12px;">RECORD ${index + 1}</p>`;
+        
+        const fields = [
+          { key: 'name', label: 'NAME' }, { key: 'fname', label: 'FATHER' },
+          { key: 'mobile', label: 'MOBILE' }, { key: 'alt', label: 'ALT' },
+          { key: 'address', label: 'ADDRESS' }, { key: 'circle', label: 'CIRCLE' },
+          { key: 'id', label: 'ID' }, { key: 'email', label: 'EMAIL' }
+        ];
+
+        fields.forEach(f => {
+          let val = rec[f.key];
+          if (val && String(val).toLowerCase() !== 'null' && String(val).trim() !== '') {
+            if (f.key === 'address') {
+              val = String(val).replace(/!/g, ', ').replace(/\s+/g, ' ').trim();
+            }
+            html += `<p><span>${f.label}:</span> ${String(val).toUpperCase()}</p>`;
           }
         });
+        html += `</div>`;
+      });
 
-        // Render Results
-        let html = `<p style="margin-bottom:15px; color:#3ea6ff; font-weight:bold; text-align:center;">Found ${uniqueRecords.length} records for: ${cleanNumber}</p>`;
-        
-        uniqueRecords.slice(0, 30).forEach((rec, index) => {
-          html += `<div class="record-card">`;
-          html += `<p style="text-align:center; color:#3ea6ff; font-weight:bold; border:none; font-size:14px; margin-bottom:12px;">RECORD ${index + 1}</p>`;
-          
-          const fields = [
-            { key: 'name', label: 'NAME' }, { key: 'fname', label: 'FATHER' },
-            { key: 'mobile', label: 'MOBILE' }, { key: 'alt', label: 'ALT' },
-            { key: 'address', label: 'ADDRESS' }, { key: 'circle', label: 'CIRCLE' },
-            { key: 'id', label: 'ID' }, { key: 'email', label: 'EMAIL' }
-          ];
-
-          fields.forEach(f => {
-            let val = rec[f.key];
-            if (val && String(val).toLowerCase() !== 'null' && String(val).trim() !== '') {
-              if (f.key === 'address') {
-                val = String(val).replace(/!/g, ', ').replace(/\s+/g, ' ').trim();
-              }
-              html += `<p><span>${f.label}:</span> ${String(val).toUpperCase()}</p>`;
-            }
-          });
-          html += `</div>`;
-        });
-
-        resultBody.innerHTML = html;
-
-      } catch (error) {
-        console.error("API Error:", error);
-        resultBody.innerHTML = `<div style="text-align:center; padding:20px;">
-            <h4 style="color:#ff4d4d; margin-bottom:10px;">Server Down!</h4>
-            <p style="color:#aaa; font-size:13px;">Api se data nahi aa raha. Thodi der baad try karein.</p>
-          </div>`;
-      }
+      resultBody.innerHTML = html;
     }
   </script>
 </body>
